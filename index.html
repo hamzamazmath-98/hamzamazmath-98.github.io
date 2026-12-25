@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hamza Azmath, Revenue Operations Analyst</title>
+<meta name="description" content="Revenue operations analyst in Jeddah working on forecasting, valuation and data visualisation. Every model on this page is live, so change the inputs.">
+<meta name="theme-color" content="#e8eee3">
+<link rel="canonical" href="https://hamzamazmath-98.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hamza Azmath, Revenue Operations Analyst">
+<meta property="og:description" content="Forecasting, valuation and data visualisation. Every model on this page is live.">
+<meta property="og:url" content="https://hamzamazmath-98.github.io/">
+<meta property="og:image" content="https://hamzamazmath-98.github.io/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<script>
+(function () {
+  var t; try { t = localStorage.getItem('theme'); } catch (e) {}
+  t = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  document.documentElement.dataset.theme = t;
+  document.querySelector('meta[name=theme-color]').content = t === 'dark' ? '#0f1c17' : '#e8eee3';
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,300..800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="modulepreload" href="js/model.js">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <a class="brand" href="#top">Hamza Azmath</a>
+  <nav id="nav" popover aria-label="Sections">
+    <a href="#valuation">Valuation</a>
+    <a href="#kiosk">Break-even</a>
+    <a href="#pipeline">Pipeline</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="tools">
+    <button type="button" id="formulas" aria-pressed="false" title="Show the formula under every result"><i>fx</i><span>Show formulas</span></button>
+    <button type="button" id="theme" aria-label="Switch between light and dark">
+      <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg>
+    </button>
+    <button type="button" id="menu" popovertarget="nav">Menu</button>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="intro">
+    <p class="lede">Revenue operations analyst in Jeddah. I forecast, value and chart businesses, then test how easily the answer breaks.</p>
+    <p class="key">Anything <b class="in">blue</b> is yours to change. The rest recalculates. Drag the skyline to turn it, or pick a column.</p>
+  </div>
+
+  <div class="scene">
+    <canvas id="field" role="img" aria-label="A 3D skyline of 117 columns. Each column is the value of the same company under one pair of discount rate and growth assumptions. Lower discount rates and higher growth make taller columns."></canvas>
+  </div>
+
+  <form class="dials" id="dials" autocomplete="off">
+    <div class="result">
+      <output class="big f" id="ev" data-f="= PV of 5 years + PV of terminal value">$1.90B</output>
+      <span>value of one telehealth company</span>
+    </div>
+    <fieldset class="seg">
+      <legend class="vh">Scenario</legend>
+      <label><input type="radio" name="scenario" value="up" checked><span>Uptrend</span></label>
+      <label><input type="radio" name="scenario" value="down"><span>Downtrend</span></label>
+    </fieldset>
+    <label class="slider"><span>Discount rate <output id="rateOut">10%</output></span>
+      <input type="range" id="rate" min="8" max="14" step="0.5" value="10"></label>
+    <label class="slider"><span>Growth after 2027 <output id="growthOut">3%</output></span>
+      <input type="range" id="growth" min="1" max="5" step="0.5" value="3"></label>
+  </form>
+
+  <h1>Hamza Azmath</h1>
+</section>
+
+<section class="part" id="valuation">
+  <div class="head">
+    <h2><output class="f" id="tailPct" data-f="= PV of terminal value ÷ total value">78%</output> of that value is a guess about life after 2027</h2>
+    <div class="say">
+      <p>I built this model for Livemed Telehealth in Chicago: five revenue lines, two scenarios and a discounted cash flow on top.</p>
+      <p>At a 10% discount rate the uptrend is worth $1.90B and the downtrend $31.7M. Same company, same method, 60 times apart. That spread is what a decision maker needs to see.</p>
+    </div>
+  </div>
+
+  <div class="split" id="split" role="img" aria-label="Share of value from the five forecast years and from the years after">
+    <div class="split-years"><span>2023 to 2027</span><output class="f" id="pvYears" data-f="= Σ net profit ÷ (1 + r)ⁿ">$414M</output></div>
+    <div class="split-tail"><span>Everything after</span><output class="f" id="pvTail" data-f="= net profit 2027 × (1 + g) ÷ (r − g) ÷ (1 + r)⁵">$1.49B</output></div>
+  </div>
+  <p class="note">Capex and working capital figures weren’t available, so net profit stands in for free cash flow.</p>
+
+  <div class="pair">
+    <div class="sketch">
+      <h3>Draw the forecast before you see mine</h3>
+      <p id="sketchSay">Year one is $123M in the uptrend. Drag across the chart to sketch the next four.</p>
+      <div class="plot" id="plot"></div>
+      <div class="row">
+        <button type="button" class="act" id="compare" disabled>Compare with the model</button>
+        <button type="button" class="plain" id="redraw" hidden>Start again</button>
+      </div>
+    </div>
+
+    <div class="market">
+      <h3>From a $5.4B market to the part you could win</h3>
+      <fieldset class="seg" id="segment">
+        <legend class="vh">Customer type</legend>
+        <label><input type="radio" name="segment" value="all" checked><span>All</span></label>
+        <label><input type="radio" name="segment" value="hospitals"><span>Hospitals</span></label>
+        <label><input type="radio" name="segment" value="nursing"><span>Nursing homes</span></label>
+      </fieldset>
+      <div class="nest" aria-hidden="true"><i class="tam"></i><i class="sam"></i><i class="som"></i></div>
+      <dl class="levels">
+        <div><dt><i class="tam"></i>Whole market</dt><dd><output class="f" id="tam" data-f="= customers × revenue per customer">$5.44B</output></dd></div>
+        <div><dt><i class="sam"></i>Could serve</dt><dd><output class="f" id="sam" data-f="= 40% of hospitals + 50% of nursing homes">$2.36B</output></dd></div>
+        <div><dt><i class="som"></i>Could win</dt><dd><output class="f" id="som" data-f="= 10% and 15% of what it could serve">$281M</output></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="kiosk">
+  <div class="head">
+    <h2 id="kioskTitle">The first 159 cups each day pay the bills</h2>
+    <div class="say">
+      <p>A feasibility model for a coffee kiosk. Each cup below is one sold today, coloured by where its money goes.</p>
+      <p>Tap any cup to sell that many, or use the sliders.</p>
+    </div>
+  </div>
+
+  <div class="counter">
+    <div class="cups">
+      <svg id="cups" role="img" aria-label="One day of coffee sales drawn as cups"></svg>
+    </div>
+    <form class="till" id="till" autocomplete="off">
+      <div class="result">
+        <output class="big f" id="profit" data-f="= cups × (price − cost per cup) − fixed costs">SAR 22,900</output>
+        <span id="profitSay">profit a month</span>
+      </div>
+      <label class="slider"><span>Cups a month <output id="cupsOut">7,000</output></span>
+        <input type="range" id="cupsIn" min="0" max="12000" step="10" value="7000"></label>
+      <label class="slider"><span>Price of a cup <output id="priceOut">SAR 14</output></span>
+        <input type="range" id="price" min="10" max="20" step="0.5" value="14"></label>
+      <label class="slider"><span>Costs against plan <output id="costsOut">100%</output></span>
+        <input type="range" id="costs" min="80" max="130" step="5" value="100"></label>
+      <ul class="legend" id="bills"></ul>
+      <p class="sum"><output class="f" id="payback" data-f="= SAR 200,000 ÷ monthly profit">8.7 months</output> <span id="paybackSay">to earn back the SAR 200,000 set-up cost</span></p>
+    </form>
+  </div>
+</section>
+
+<section class="part" id="pipeline">
+  <div class="head">
+    <h2><span class="nb">SAR 565K won.</span> <span class="nb"><output class="f" id="banked" data-f="= won deals − overdue invoices">SAR 365K</output> in the bank.</span></h2>
+    <div class="say">
+      <p>A sales report stops when the deal is won. My pipeline and receivables dashboards keep following it until the invoice is paid.</p>
+      <p>Point at a ribbon to follow one deal. Collect the overdue invoices to close the gap.</p>
+    </div>
+  </div>
+  <div class="flow" id="flow"></div>
+  <p class="flow-say" id="flowSay" aria-live="polite">Ten deals, SAR 750K in total.</p>
+  <div class="chase" id="chase"></div>
+</section>
+
+<section class="part" id="experience">
+  <h2>Experience</h2>
+  <div class="ledger">
+    <article>
+      <p class="when">Jan 2026 to now<br>Jeddah</p>
+      <div><h3>H&amp;H Technology</h3><p class="role">Pre-sales and finance associate, previously junior accounting analyst</p></div>
+      <div class="did">
+        <p>I build the forecasts, cost reviews and scenarios behind equity stake negotiations, and keep the books: journal entries, financial statements and working capital.</p>
+        <p>I also work the pipeline myself, from cold calls and door-to-door visits to the CRM.</p>
+      </div>
+      <p class="hit"><b>14%</b> less receivables aging risk</p>
+    </article>
+    <article>
+      <p class="when">Sep 2024 to May 2025<br>Chicago</p>
+      <div><h3>Livemed Telehealth</h3><p class="role">Financial analyst</p></div>
+      <div class="did"><p>Scenario forecasts and valuation models for executives and investors, with sensitivity checks that stress-test projections against changes in operating cost.</p></div>
+      <p class="hit"><b>$1.2M+</b> in high-value B2B segments identified</p>
+    </article>
+    <article>
+      <p class="when">Aug 2023 to Sep 2024<br>Chicago</p>
+      <div><h3>IIT Stuart Investment Club</h3><p class="role">Risk analyst</p></div>
+      <div class="did"><p>Helped manage part of a $1.6M university endowment fund on Bloomberg Terminal, working on asset allocation and risk modelling.</p></div>
+      <p class="hit"><b>8%</b> improvement in returns, as part of the team</p>
+    </article>
+    <article class="edu">
+      <p class="when">2023 to 2025<br>Chicago</p>
+      <div><h3>MS in Finance</h3><p class="role">Illinois Institute of Technology</p></div>
+    </article>
+    <article class="edu">
+      <p class="when">2018 to 2021<br>Hyderabad</p>
+      <div><h3>BCom in Accounting and Finance, Honours</h3><p class="role">Gitam University</p></div>
+    </article>
+  </div>
+
+  <h2 class="second">What I work with</h2>
+  <dl class="kit">
+    <div><dt>Modelling</dt><dd>DCF and NPV, scenario and sensitivity analysis, market sizing, break-even and unit economics</dd></div>
+    <div><dt>Dashboards and spreadsheets</dt><dd>Power BI, Tableau, Excel with Power Query, XLOOKUP and PivotTables</dd></div>
+    <div><dt>Finance systems</dt><dd>Bloomberg Terminal, SAP ERP, CRM pipelines</dd></div>
+    <div><dt>Saudi compliance</dt><dd>ZATCA e-invoicing, SOCPA standards</dd></div>
+    <div><dt>Basic level</dt><dd>SQL, Python</dd></div>
+    <div><dt>Qualification</dt><dd>ACCA, part-qualified</dd></div>
+  </dl>
+</section>
+
+<section class="part end" id="contact">
+  <h2>Have a number you don’t quite trust?</h2>
+  <p class="mail"><a href="mailto:hamza.m.azmath@gmail.com">hamza.m.azmath@gmail.com</a>
+    <button type="button" class="act" id="copy">Copy</button></p>
+  <ul class="links">
+    <li><a href="assets/Hamza-Azmath-CV.pdf">Download CV</a><span>PDF, one page</span></li>
+    <li><a href="https://www.linkedin.com/in/hamza-mohammed28/">LinkedIn</a><span>hamza-mohammed28</span></li>
+    <li><a href="https://www.loom.com/share/4400ee9136f64fee9e07c05a89f3c346">Watch the dashboard walkthrough</a><span>Loom, about a minute</span></li>
+    <li><a href="https://github.com/hamzamazmath-98/Hamza-M-Azmath-Portfolio">Get the Power BI files</a><span>GitHub, three .pbix models</span></li>
+  </ul>
+</section>
+
+</main>
+</body>
+</html>
